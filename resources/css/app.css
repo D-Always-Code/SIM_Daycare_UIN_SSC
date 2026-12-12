@@ -1,0 +1,345 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+    /* Theme Tokens tied to Design_layout_v3_admin.md (Adaptive Light & Dark) */
+    --color-primary: var(--primary);
+    --color-primary-dark: var(--primary-dark);
+    --color-primary-light: var(--primary-light);
+
+    --color-background: var(--bg-app);
+    --color-surface: var(--bg-surface);
+    --color-border-subtle: var(--border-color);
+
+    --color-text-primary: var(--text-primary);
+    --color-text-secondary: var(--text-secondary);
+    --color-text-muted: var(--text-muted);
+
+    /* Semantic Status Tokens */
+    --color-status-success: #16A34A;
+    --color-status-warning: #D97706;
+    --color-status-danger: #DC2626;
+    --color-status-info: #2563EB;
+
+    /* Border Radius Standards */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+}
+
+/* ============================================================
+   Design Tokens: Light & Dark Theme (Design_layout_v3_admin.md)
+   ============================================================ */
+
+:root {
+    --bg-app: #EEF2F0;
+    --bg-surface: #FFFFFF;
+    --bg-sidebar: #FFFFFF;
+    --border-color: #DCE3E0;
+    --text-primary: #1F2937;
+    --text-secondary: #525C58;
+    --text-muted: #8E9894;
+    --primary: #2F6B5F;
+    --primary-dark: #245348;
+    --primary-light: #E0EFEB;
+    --menu-active-bg: #E0EFEB;
+    --menu-active-text: #2F6B5F;
+    --menu-hover-bg: #F0F7F5;
+    --menu-hover-text: #2F6B5F;
+    --tooltip-bg: #1F2937;
+    --tooltip-text: #FFFFFF;
+    --dropdown-bg: #FFFFFF;
+}
+
+/* Modern Sleek Slate Dark with Vibrant Emerald Accent */
+html.dark {
+    --bg-app: #0B0F17;
+    --bg-surface: #131C2E;
+    --bg-sidebar: #0E1524;
+    --border-color: #202B3E;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --primary: #10B981;
+    --primary-dark: #059669;
+    --primary-light: rgba(16, 185, 129, 0.12);
+    --menu-active-bg: rgba(16, 185, 129, 0.15);
+    --menu-active-text: #34D399;
+    --menu-hover-bg: rgba(255, 255, 255, 0.05);
+    --menu-hover-text: #F8FAFC;
+    --tooltip-bg: #1E293B;
+    --tooltip-text: #F8FAFC;
+    --dropdown-bg: #131C2E;
+}
+
+/* ============================================================
+   Sidebar Styles & Collapsed State Refinements (Bab 3)
+   ============================================================ */
+
+/* Sidebar Scrollbar */
+.sidebar-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.sidebar-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 9999px;
+}
+.sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* Navigation Menu Items */
+.sidebar-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 150ms ease;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar-menu-item:hover {
+    color: var(--menu-hover-text);
+    background-color: var(--menu-hover-bg);
+}
+
+.sidebar-menu-item.active {
+    color: var(--menu-active-text);
+    background-color: var(--menu-active-bg);
+    font-weight: 600;
+}
+
+.sidebar-menu-item.active .sidebar-menu-icon {
+    color: var(--menu-active-text);
+}
+
+.sidebar-menu-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    background-color: var(--primary);
+    border-radius: 0 4px 4px 0;
+}
+
+/* Menu Icon Container */
+.sidebar-menu-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 6px;
+    flex-shrink: 0;
+    transition: color 150ms ease;
+}
+
+.sidebar-menu-item:hover .sidebar-menu-icon {
+    color: var(--menu-hover-text);
+}
+
+/* Collapsed State Layout Refinement (Bab 3 Design_layout_v3_admin.md) */
+[data-expanded="false"] .sidebar-group-header {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+}
+[data-expanded="false"] .sidebar-group-header .sidebar-label,
+[data-expanded="false"] .sidebar-label {
+    display: none !important;
+}
+[data-expanded="false"] .sidebar-collapsed-divider {
+    display: block !important;
+}
+[data-expanded="false"] .sidebar-menu-item {
+    justify-content: center;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+/* ============================================================
+   Header & Interactive Icon Buttons (Design_layout_v3_admin.md)
+   ============================================================ */
+.btn-icon-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    background-color: transparent;
+    transition: all 150ms ease;
+    cursor: pointer;
+}
+
+.btn-icon-ghost:hover {
+    color: var(--primary);
+    background-color: var(--menu-hover-bg);
+}
+
+.sidebar-collapse-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background-color: transparent;
+    transition: all 150ms ease;
+    cursor: pointer;
+}
+
+.sidebar-collapse-btn:hover {
+    color: var(--primary);
+    background-color: var(--menu-hover-bg);
+}
+
+.profile-user-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 150ms ease;
+    cursor: pointer;
+}
+
+.profile-user-btn:hover {
+    background-color: var(--menu-hover-bg);
+    border-color: var(--border-color);
+}
+
+.dropdown-link-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 150ms ease;
+}
+
+.dropdown-link-item:hover {
+    color: var(--menu-hover-text);
+    background-color: var(--menu-hover-bg);
+}
+
+/* ============================================================
+   Tooltip for Collapsed Sidebar (Desktop)
+   ============================================================ */
+@media (min-width: 1024px) {
+    [data-expanded="false"] .sidebar-menu-item:hover::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        left: calc(100% + 10px);
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: var(--tooltip-bg);
+        color: var(--tooltip-text);
+        border: 1px solid var(--border-color);
+        padding: 0.35rem 0.7rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        white-space: nowrap;
+        z-index: 100;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        pointer-events: none;
+        animation: tooltipFadeIn 150ms ease;
+    }
+
+    [data-expanded="false"] .sidebar-menu-item:hover::before {
+        content: '';
+        position: absolute;
+        left: calc(100% + 5px);
+        top: 50%;
+        transform: translateY(-50%);
+        border: 5px solid transparent;
+        border-right-color: var(--tooltip-bg);
+        z-index: 100;
+        pointer-events: none;
+    }
+
+    [data-expanded="false"] .sidebar-menu-item.active:hover::before {
+        left: calc(100% + 5px);
+        top: 50%;
+        transform: translateY(-50%);
+        width: auto;
+        height: auto;
+        background: transparent;
+        border: 5px solid transparent;
+        border-right-color: var(--tooltip-bg);
+        border-radius: 0;
+    }
+}
+
+@keyframes tooltipFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50%) translateX(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+    }
+}
+
+/* Page Transition */
+.page-enter {
+    animation: pageEnter 180ms ease-out;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Custom Thin Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+}
